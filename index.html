@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CK Tech Innovation - Phone Repair & Accessories</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --deep-blue: #0a2463;
+            --electric-purple: #7d53de;
+            --light-gray: #f5f5f5;
+            --white: #ffffff;
+            --dark-gray: #333333;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--white);
+            color: var(--dark-gray);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--electric-purple);
+            color: var(--white);
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(125, 83, 222, 0.3);
+        }
+
+        .btn:hover {
+            background: var(--deep-blue);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(125, 83, 222, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--electric-purple);
+            color: var(--electric-purple);
+        }
+
+        .btn-outline:hover {
+            background: var(--electric-purple);
+            color: var(--white);
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--deep-blue);
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 4px;
+            background: var(--electric-purple);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            color: #666;
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 0;
+            z-index: 1000;
+            transition: var(--transition);
+            background: var(--deep-blue);
+        }
+
+        header.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            padding: 15px 0;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 40px;
+            margin-right: 10px;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        header.scrolled .logo-text {
+            color: var(--deep-blue);
+        }
+
+        .logo-text span {
+            color: var(--electric-purple);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            color: var(--white);
+            font-weight: 600;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        header.scrolled nav ul li a {
+            color: var(--deep-blue);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--electric-purple);
+            bottom: -5px;
+            left: 0;
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        nav ul li a:hover {
+            color: var(--electric-purple);
+        }
+
+        /* Fixed Hamburger Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            width: 30px;
+            height: 30px;
+            position: relative;
+            cursor: pointer;
+            z-index: 1002;
+        }
+
+        .mobile-menu-btn span {
+            display: block;
+            position: absolute;
+            height: 3px;
+            width: 100%;
+            background: var(--white);
+            border-radius: 3px;
+            opacity: 1;
+            left: 0;
+            transform: rotate(0deg);
+            transition: var(--transition);
+        }
+
+        header.scrolled .mobile-menu-btn span {
+            background: var(--deep-blue);
+        }
+
+        .mobile-menu-btn span:nth-child(1) {
+            top: 6px;
+        }
+
+        .mobile-menu-btn span:nth-child(2) {
+            top: 13px;
+        }
+
+        .mobile-menu-btn span:nth-child(3) {
+            top: 20px;
+        }
+
+        .mobile-menu-btn.open span:nth-child(1) {
+            top: 13px;
+            transform: rotate(135deg);
+        }
+
+        .mobile-menu-btn.open span:nth-child(2) {
+            opacity: 0;
+            left: -30px;
+        }
+
+        .mobile-menu-btn.open span:nth-child(3) {
+            top: 13px;
+            transform: rotate(-135deg);
+        }
+
+        /* Mobile Navigation */
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 300px;
+            height: 100vh;
+            background: var(--white);
+            box-shadow: -5px 0 20px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+            z-index: 1001;
+            padding: 80px 30px 30px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mobile-nav.active {
+            right: 0;
+        }
+
+        .mobile-nav ul {
+            flex-direction: column;
+            list-style: none;
+        }
+
+        .mobile-nav ul li {
+            margin: 15px 0;
+        }
+
+        .mobile-nav ul li a {
+            color: var(--deep-blue);
+            font-size: 1.1rem;
+            font-weight: 600;
+            display: block;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(10, 36, 99, 0.1);
+        }
+
+        .close-menu {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            font-size: 1.5rem;
+            color: var(--deep-blue);
+            cursor: pointer;
+            display: none;
+        }
+
+        /* Hero Section */
+        #hero {
+            height: 100vh;
+            background: linear-gradient(135deg, var(--deep-blue) 0%, #3a0ca3 100%);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            color: var(--white);
+            z-index: 2;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-content h1 span {
+            color: var(--electric-purple);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+        }
+
+        .hero-btns .btn {
+            margin-right: 15px;
+        }
+
+        .hero-btns .btn-outline {
+            color: var(--white);
+            border-color: var(--white);
+        }
+
+        .hero-btns .btn-outline:hover {
+            background: var(--white);
+            color: var(--deep-blue);
+        }
+
+        .hero-image {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50%;
+            max-width: 700px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(-50%) translateX(0);
+            }
+            50% {
+                transform: translateY(-55%) translateX(10px);
+            }
+        }
+
+        /* Repair Services Section */
+        #repair-services {
+            background: var(--light-gray);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(125, 83, 222, 0.15);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--electric-purple) 0%, #a78bfa 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: var(--white);
+            font-size: 1.8rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            color: var(--deep-blue);
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .price-tag {
+            display: inline-block;
+            background: var(--electric-purple);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin: 10px 0;
+        }
+
+        /* Accessories Section */
+        #accessories {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        .accessories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .accessory-card {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+        }
+
+        .accessory-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(125, 83, 222, 0.2);
+        }
+
+        .accessory-img {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .accessory-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .accessory-card:hover .accessory-img img {
+            transform: scale(1.1);
+        }
+
+        .accessory-content {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .accessory-content h3 {
+            font-size: 1.4rem;
+            color: var(--deep-blue);
+            margin-bottom: 15px;
+        }
+
+        .accessory-content .price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--electric-purple);
+            margin: 15px 0;
+        }
+
+        /* Brands Section */
+        #brands {
+            background: var(--white);
+        }
+
+        .brands-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 30px;
+            align-items: center;
+        }
+
+        .brand-logo {
+            max-width: 100%;
+            height: 80px;
+            object-fit: contain;
+            filter: grayscale(100%);
+            transition: var(--transition);
+            opacity: 0.7;
+        }
+
+        .brand-logo:hover {
+            filter: grayscale(0);
+            opacity: 1;
+        }
+
+        /* Why Choose Us Section */
+        #why-choose {
+            background: var(--light-gray);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .feature-card {
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--electric-purple);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.5rem;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+
+        .feature-content h3 {
+            font-size: 1.3rem;
+            color: var(--deep-blue);
+            margin-bottom: 10px;
+        }
+
+        /* Testimonials Section */
+        #testimonials {
+            background: linear-gradient(135deg, var(--deep-blue) 0%, #3a0ca3 100%);
+            color: var(--white);
+        }
+
+        .testimonials-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .testimonial-slide {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            text-align: center;
+            display: none;
+        }
+
+        .testimonial-slide.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .testimonial-content {
+            font-size: 1.1rem;
+            font-style: italic;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .testimonial-content::before,
+        .testimonial-content::after {
+            content: '"';
+            font-size: 3rem;
+            color: var(--electric-purple);
+            opacity: 0.5;
+            position: absolute;
+        }
+
+        .testimonial-content::before {
+            top: -20px;
+            left: -10px;
+        }
+
+        .testimonial-content::after {
+            bottom: -40px;
+            right: -10px;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .author-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 15px;
+        }
+
+        .author-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .author-info h4 {
+            margin-bottom: 5px;
+        }
+
+        .author-info p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+        }
+
+        .testimonial-nav {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .testimonial-dot {
+            width: 12px;
+            height: 12px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            margin: 0 5px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .testimonial-dot.active {
+            background: var(--electric-purple);
+            transform: scale(1.2);
+        }
+
+        /* Contact Section */
+        #contact {
+            background: var(--white);
+        }
+
+        .contact-container {
+            display: flex;
+            gap: 50px;
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            color: var(--deep-blue);
+            margin-bottom: 30px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+        }
+
+        .info-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--electric-purple);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.2rem;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+
+        .info-text h4 {
+            font-size: 1.2rem;
+            color: var(--deep-blue);
+            margin-bottom: 5px;
+        }
+
+        .info-text p, .info-text a {
+            color: #555;
+            transition: var(--transition);
+        }
+
+        .info-text a:hover {
+            color: var(--electric-purple);
+        }
+
+        .contact-form {
+            flex: 1;
+            background: var(--light-gray);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--deep-blue);
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--electric-purple);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(125, 83, 222, 0.2);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--deep-blue);
+            color: var(--white);
+            padding: 80px 0 30px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-col h3 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 3px;
+            background: var(--electric-purple);
+            bottom: 0;
+            left: 0;
+        }
+
+        .footer-col p {
+            margin-bottom: 20px;
+            opacity: 0.8;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            transition: var(--transition);
+            display: block;
+        }
+
+        .footer-links a:hover {
+            color: var(--electric-purple);
+            transform: translateX(5px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--electric-purple);
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-bottom p {
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--electric-purple);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 999;
+            box-shadow: 0 5px 20px rgba(125, 83, 222, 0.3);
+        }
+
+        .back-to-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: var(--deep-blue);
+            transform: translateY(-5px);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+            
+            .contact-container {
+                flex-direction: column;
+            }
+            
+            .contact-info {
+                margin-bottom: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .close-menu {
+                display: block;
+            }
+            
+            .hero-content {
+                text-align: center;
+            }
+            
+            .hero-btns {
+                justify-content: center;
+            }
+            
+            .hero-image {
+                display: none;
+            }
+            
+            section {
+                padding: 70px 0;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Animation Classes */
+        .animate-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .animate-in.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-1 {
+            transition-delay: 0.2s;
+        }
+
+        .delay-2 {
+            transition-delay: 0.4s;
+        }
+
+        .delay-3 {
+            transition-delay: 0.6s;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <img src="https://via.placeholder.com/40" alt="CK Tech Innovation Logo">
+                <div class="logo-text">CK Tech <span>Innovation</span></div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#repair-services">Repair Services</a></li>
+                    <li><a href="#accessories">Accessories</a></li>
+                    <li><a href="#brands">Brands</a></li>
+                    <li><a href="#why-choose">Why Choose Us</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <button class="mobile-menu-btn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav">
+        <span class="close-menu"><i class="fas fa-times"></i></span>
+        <ul>
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#repair-services">Repair Services</a></li>
+            <li><a href="#accessories">Accessories</a></li>
+            <li><a href="#brands">Brands</a></li>
+            <li><a href="#why-choose">Why Choose Us</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="animate-in">Phone Repair <span>Perfected.</span></h1>
+                <p class="animate-in delay-1">Professional repair services and premium accessories for all your mobile devices. We bring your devices back to life!</p>
+                <div class="hero-btns animate-in delay-2">
+                    <a href="#repair-services" class="btn">Repair Services</a>
+                    <a href="#accessories" class="btn btn-outline">Shop Accessories</a>
+                </div>
+            </div>
+            <img src="https://via.placeholder.com/700x500" alt="Phone Repair" class="hero-image animate-in delay-3">
+        </div>
+    </section>
+
+    <!-- Repair Services Section -->
+    <section id="repair-services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Repair Services</h2>
+                <p>Fast, reliable, and professional repair services for all mobile devices</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card animate-in">
+                    <div class="service-icon">
+                        <i class="fas fa-mobile"></i>
+                    </div>
+                    <h3>Screen Replacement</h3>
+                    <p>Cracked or broken screen? We replace screens for all major brands with high-quality parts.</p>
+                    <div class="price-tag">From ZMW 300</div>
+                    <a href="#contact" class="btn btn-outline">Get Repaired</a>
+                </div>
+                
+                <div class="service-card animate-in delay-1">
+                    <div class="service-icon">
+                        <i class="fas fa-battery-full"></i>
+                    </div>
+                    <h3>Battery Replacement</h3>
+                    <p>Is your battery draining quickly? We replace batteries with genuine or high-quality alternatives.</p>
+                    <div class="price-tag">From ZMW 250</div>
+                    <a href="#contact" class="btn btn-outline">Get Repaired</a>
+                </div>
+                
+                <div class="service-card animate-in delay-2">
+                    <div class="service-icon">
+                        <i class="fas fa-plug"></i>
+                    </div>
+                    <h3>Charging Port Repair</h3>
+                    <p>Having trouble charging your device? We repair or replace faulty charging ports.</p>
+                    <div class="price-tag">From ZMW 200</div>
+                    <a href="#contact" class="btn btn-outline">Get Repaired</a>
+                </div>
+                
+                <div class="service-card animate-in delay-3">
+                    <div class="service-icon">
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <h3>Water Damage Repair</h3>
+                    <p>Dropped your phone in water? We specialize in liquid damage recovery and repair.</p>
+                    <div class="price-tag">From ZMW 400</div>
+                    <a href="#contact" class="btn btn-outline">Get Repaired</a>
+                </div>
+                
+                <div class="service-card animate-in">
+                    <div class="service-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <h3>Camera Repair</h3>
+                    <p>Blurry photos or camera not working? We fix front and rear camera issues.</p>
+                    <div class="price-tag">From ZMW 220</div>
+                    <a href="#contact" class="btn btn-outline">Get Repaired</a>
+                </div>
+                
+                <div class="service-card animate-in delay-1">
+                    <div class="service-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>Other Repairs</h3>
+                    <p>Software issues, button repairs, speaker problems, and more. We fix it all!</p>
+                    <div class="price-tag">From ZMW 150</div>
+                    <a href="#contact" class="btn btn-outline">Get Repaired</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Accessories Section -->
+    <section id="accessories">
+        <div class="container">
+            <div class="section-title">
+                <h2>Mobile Accessories</h2>
+                <p>Premium accessories to protect and enhance your mobile experience</p>
+            </div>
+            
+            <div class="accessories-grid">
+                <div class="accessory-card animate-in">
+                    <div class="accessory-img">
+                        <img src="https://via.placeholder.com/300x200" alt="Phone Cases">
+                    </div>
+                    <div class="accessory-content">
+                        <h3>Protective Cases</h3>
+                        <p>Durable cases that provide maximum protection for your device.</p>
+                        <div class="price">From ZMW 50</div>
+                        <a href="#contact" class="btn">Shop Now</a>
+                    </div>
+                </div>
+                
+                <div class="accessory-card animate-in delay-1">
+                    <div class="accessory-img">
+                        <img src="https://via.placeholder.com/300x200" alt="Screen Protectors">
+                    </div>
+                    <div class="accessory-content">
+                        <h3>Screen Protectors</h3>
+                        <p>Tempered glass screen protectors to keep your display scratch-free.</p>
+                        <div class="price">From ZMW 30</div>
+                        <a href="#contact" class="btn">Shop Now</a>
+                    </div>
+                </div>
+                
+                <div class="accessory-card animate-in delay-2">
+                    <div class="accessory-img">
+                        <img src="https://via.placeholder.com/300x200" alt="Chargers">
+                    </div>
+                    <div class="accessory-content">
+                        <h3>Chargers & Cables</h3>
+                        <p>Fast chargers and durable cables for all device types.</p>
+                        <div class="price">From ZMW 80</div>
+                        <a href="#contact" class="btn">Shop Now</a>
+                    </div>
+                </div>
+                
+                <div class="accessory-card animate-in delay-3">
+                    <div class="accessory-img">
+                        <img src="https://via.placeholder.com/300x200" alt="Power Banks">
+                    </div>
+                    <div class="accessory-content">
+                        <h3>Power Banks</h3>
+                        <p>Portable power solutions to keep your devices charged on the go.</p>
+                        <div class="price">From ZMW 150</div>
+                        <a href="#contact" class="btn">Shop Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brands Section -->
+    <section id="brands">
+        <div class="container">
+            <div class="section-title">
+                <h2>Brands We Service</h2>
+                <p>We repair and provide accessories for all major smartphone brands</p>
+            </div>
+            
+            <div class="brands-grid">
+                <img src="https://via.placeholder.com/150x80" alt="Samsung" class="brand-logo">
+                <img src="https://via.placeholder.com/150x80" alt="Apple" class="brand-logo">
+                <img src="https://via.placeholder.com/150x80" alt="Huawei" class="brand-logo">
+                <img src="https://via.placeholder.com/150x80" alt="Xiaomi" class="brand-logo">
+                <img src="https://via.placeholder.com/150x80" alt="Oppo" class="brand-logo">
+                <img src="https://via.placeholder.com/150x80" alt="Nokia" class="brand-logo">
+                <img src="https://via.placeholder.com/150x80" alt="Tecno" class="brand-logo">
+                <img src="https://via.placeholder.com/150x80" alt="Infinix" class="brand-logo">
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section id="why-choose">
+        <div class="container">
+            <div class="section-title">
+                <h2>Why Choose CK Tech Innovation</h2>
+                <p>We're committed to providing the best service experience for our customers</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card animate-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>Fast Turnaround</h3>
+                        <p>Most repairs completed within 1-2 hours. We value your time.</p>
+                    </div>
+                </div>
+                
+                <div class="feature-card animate-in delay-1">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>90-Day Warranty</h3>
+                        <p>All repairs come with a 90-day warranty for your peace of mind.</p>
+                    </div>
+                </div>
+                
+                <div class="feature-card animate-in delay-2">
+                    <div class="feature-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>Expert Technicians</h3>
+                        <p>Our technicians are certified and experienced in mobile device repair.</p>
+                    </div>
+                </div>
+                
+                <div class="feature-card animate-in delay-3">
+                    <div class="feature-icon">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>Competitive Pricing</h3>
+                        <p>Quality repairs at affordable prices without compromising on quality.</p>
+                    </div>
+                </div>
+                
+                <div class="feature-card animate-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <div class="feature-content">
